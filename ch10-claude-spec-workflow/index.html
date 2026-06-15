@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="zh-TW" data-astro-cid-mw7aashj> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>透過 Claude Code 實現 Spec Workflow 最佳實踐 | </title><link rel="stylesheet" href="/spec-driven-development/_astro/DocsLayout.BldRaKia.css">
+<style>.cb-wrap[data-astro-cid-jgrc2lfe]{margin-bottom:1.25rem}.cb-bar[data-astro-cid-jgrc2lfe]{display:flex;align-items:center;justify-content:space-between;background:#1a1a2e;border-radius:6px 6px 0 0;border:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.05);padding:.18rem .5rem .18rem .75rem;min-height:1.8rem}.cb-label[data-astro-cid-jgrc2lfe]{color:#a6adc8;font-family:Fira Code,Cascadia Code,Consolas,monospace;font-size:.73rem;letter-spacing:.04em}.cb-inner[data-astro-cid-jgrc2lfe] pre{border-radius:0 0 8px 8px!important;margin-bottom:0!important}.cb-copy[data-astro-cid-jgrc2lfe]{background:#ffffff14;color:#888;border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:.15rem .55rem;font-size:.7rem;cursor:pointer;transition:all .15s;flex-shrink:0}.cb-copy[data-astro-cid-jgrc2lfe]:hover{background:#ffffff2e;color:#fff}.cb-copy[data-astro-cid-jgrc2lfe].copied{color:#4ec9b0;border-color:#4ec9b0}
+</style></head>SDD 完全指南 <meta name="description" content="實戰探討在 Claude Code CLI 環境下，如何安裝並運用 Spec Workflow MCP，讓 AI Agent 嚴格依循需求→設計→任務的規格驅動流程開發，並掌握 Bug Fix Workflow 的系統化修復方法。"> <link rel="icon" href="/spec-driven-development/favicon.svg" type="image/svg+xml"> <script>
+    (function () {
+      const s = localStorage.getItem('cc-theme');
+      const d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (s === 'dark' || (!s && d)) document.documentElement.classList.add('dark');
+    })();
+  </script>  </html> <body data-astro-cid-mw7aashj> <div id="pb" data-astro-cid-mw7aashj></div> <header data-astro-cid-mw7aashj> <div class="hi" data-astro-cid-mw7aashj> <div class="hl" data-astro-cid-mw7aashj> <button id="mbtn" class="ibtn" aria-label="選單" data-astro-cid-mw7aashj> <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" data-astro-cid-mw7aashj></path> </svg> </button> <a href="/spec-driven-development/" class="site-name" data-astro-cid-mw7aashj> <span class="logo" data-astro-cid-mw7aashj>SDD</span>&nbsp;&nbsp;SDD 完全指南
+</a> </div> <div class="hr" data-astro-cid-mw7aashj> <button id="tt" class="ibtn" aria-label="切換主題" data-astro-cid-mw7aashj> <svg id="isun" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z" data-astro-cid-mw7aashj></path> </svg> <svg id="imoon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646z" data-astro-cid-mw7aashj></path> </svg> </button> </div> </div> </header> <div id="layout" data-astro-cid-mw7aashj> <nav id="sb" data-astro-cid-mw7aashj> <div class="np" data-astro-cid-mw7aashj> <button class="pt open" data-pid="1" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 1：規格驅動開發 (SDD) 的崛起與思維變革</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl" data-pl="1" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch01-vibe-vs-sdd" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>1.</span> <span data-astro-cid-mw7aashj>從 Vibe Coding 到 SDD：秩序與混亂的對決</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch02-intro" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>2.</span> <span data-astro-cid-mw7aashj>什麼是規格驅動開發 (SDD)？</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch03-levels" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>3.</span> <span data-astro-cid-mw7aashj>SDD 的三種實踐層次：Spec-first、Spec-anchored 到 Spec-as-source</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch04-difference" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>4.</span> <span data-astro-cid-mw7aashj>SDD 與傳統開發方法論 (Agile, TDD, Waterfall) 的本質差異</span>  </a> </li> </ul> </div><div class="np" data-astro-cid-mw7aashj> <button class="pt open" data-pid="2" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 2：SDD 實戰方法與規格寫作指南</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl" data-pl="2" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch05-workflow" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>5.</span> <span data-astro-cid-mw7aashj>SDD 標準開發流程：從 PRD、UI/UX 到架構拆解</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch06-writing-specs" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>6.</span> <span data-astro-cid-mw7aashj>如何撰寫高品質的規格文件與 Design Tokens</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch07-legacy-systems" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>7.</span> <span data-astro-cid-mw7aashj>處理遺留系統 (Legacy) 的 SDD 現代化策略</span>  </a> </li> </ul> </div><div class="np" data-astro-cid-mw7aashj> <button class="pt open" data-pid="3" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 3：主流 SDD 工具鏈：Spec-Kit、Kiro 與 Tessl</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl" data-pl="3" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch08-spec-kit" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>8.</span> <span data-astro-cid-mw7aashj>GitHub Spec-Kit 實戰：五大指令建構結構化開發</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch09-kiro-tessl" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>9.</span> <span data-astro-cid-mw7aashj>Kiro 與 Tessl 框架：輕量化任務與代碼完全生成</span>  </a> </li> </ul> </div><div class="np" data-astro-cid-mw7aashj> <button class="pt open" data-pid="4" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 4：AI Agent (Claude Code) 深度整合</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl" data-pl="4" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch10-claude-spec-workflow" class="active" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>10.</span> <span data-astro-cid-mw7aashj>透過 Claude Code 實現 Spec Workflow 最佳實踐</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch11-claude-code-pm" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>11.</span> <span data-astro-cid-mw7aashj>打造專屬的 AI PM 與 AI Architect 協作模式</span>  </a> </li> </ul> </div><div class="np" data-astro-cid-mw7aashj> <button class="pt" data-pid="5" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 5：附錄</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl closed" data-pl="5" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/about" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>12.</span> <span data-astro-cid-mw7aashj>關於作者</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/glossary" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>13.</span> <span data-astro-cid-mw7aashj>名詞解釋</span>  </a> </li> </ul> </div> </nav> <div id="ov" data-astro-cid-mw7aashj></div> <main data-astro-cid-mw7aashj> <div class="cb" data-astro-cid-mw7aashj>  <span class="clabel">第 10 章 · Part 4：AI Agent (Claude Code) 深度整合</span> <h1>透過 Claude Code 實現 Spec Workflow 最佳實踐</h1> <p class="cdesc">不需要 Kiro，不需要 Spec-Kit CLI——只需要 Claude Code 加上一個 MCP，就能在熟悉的終端機環境中執行完整的規格驅動開發流程。</p> <p>前面幾章，我們學習了 SDD 的理論與各種工具鏈。現在回到最實戰的問題：<strong>如果我就是 Claude Code 的重度使用者，我應該如何在日常工作流中系統性地落實 SDD？</strong></p> <p>答案是 <strong>Spec Workflow MCP</strong>（由社群開發者維護的開源工具）。它以 MCP Server 的形式擴展 Claude Code 的能力，在 <code>.claude/commands/</code> 目錄下注入一系列<strong>斜線指令</strong>，讓 Claude Code 遵守軟體工程的黃金路徑：<strong>需求分析 → 架構設計 → 任務分解 → 實現程式碼</strong>。</p> <h2>一、Spec Workflow MCP 的核心設計哲學</h2> <p>Spec Workflow MCP 提供兩大工作流程：</p> <div class="call info"> <span class="ci">ℹ️</span> <div> <strong>兩大核心工作流程</strong> <ul> <li><strong>Spec Workflow（規格流程）</strong>：對應新功能開發。流程：需求分析 → 架構設計 → 任務分解 → 程式碼實現。目標是在引導 AI 系統化地完成軟體開發，確保程式碼與業務需求的一致性。</li> <li><strong>Bug Fix Workflow（修復流程）</strong>：對應問題修復。流程：問題報告 → 根因分析 → 修復實作 → 驗證確認。目標是確保 Bug 從根本上被解決，而非表面補丁。</li> </ul> </div> </div> <p>Spec Workflow 有幾個關鍵設計特色，讓它在 AI 輔助開發中脫穎而出：</p> <ul> <li><strong>系統性流程</strong>：AI 按照順序完成任務，保持專注和上下文，不會跳步驟。</li> <li><strong>完整追蹤</strong>：從使用者故事到程式碼實現，全程可追溯。</li> <li><strong>人類參與式流程 (Human-in-the-loop)</strong>：每個階段都需要使用者確認，確保專案方向正確。</li> <li><strong>進度持久化</strong>：透過 <code>.workflow-confirmations.json</code> 儲存進度，即使新建對話也能從斷點繼續。</li> </ul> <h2>二、安裝與初始化</h2> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>安裝 Spec Workflow MCP</span> <button class="cb-copy" data-code="# 全域安裝 spec-workflow-mcp 工具
+npm i -g @pimzino/claude-code-spec-workflow
+
+# 在專案資料夾執行初始化
+claude-code-spec-workflow
+
+# 或改用 MCP 方式（推薦）
+claude mcp add spec-workflow-mcp -s user -- npx -y spec-workflow-mcp@latest" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="bash"><code><span class="line"><span style="color:#7F848E;font-style:italic"># 全域安裝 spec-workflow-mcp 工具</span></span>
+<span class="line"><span style="color:#61AFEF">npm</span><span style="color:#98C379"> i</span><span style="color:#D19A66"> -g</span><span style="color:#98C379"> @pimzino/claude-code-spec-workflow</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># 在專案資料夾執行初始化</span></span>
+<span class="line"><span style="color:#61AFEF">claude-code-spec-workflow</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># 或改用 MCP 方式（推薦）</span></span>
+<span class="line"><span style="color:#61AFEF">claude</span><span style="color:#98C379"> mcp</span><span style="color:#98C379"> add</span><span style="color:#98C379"> spec-workflow-mcp</span><span style="color:#D19A66"> -s</span><span style="color:#98C379"> user</span><span style="color:#D19A66"> --</span><span style="color:#98C379"> npx</span><span style="color:#D19A66"> -y</span><span style="color:#98C379"> spec-workflow-mcp@latest</span></span></code></pre> </div> </div>  <script type="module">document.querySelectorAll(".cb-copy").forEach(e=>{e.addEventListener("click",()=>{const t=e.dataset.code;t&&navigator.clipboard.writeText(t).then(()=>{e.textContent="已複製!",e.classList.add("copied"),setTimeout(()=>{e.textContent="複製",e.classList.remove("copied")},2e3)})})});</script> <p>安裝完成後，進入專案資料夾執行初始化，會在 <code>.claude/commands/</code> 目錄下自動生成以下指令集：</p> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>可用指令清單</span> <button class="cb-copy" data-code="/spec-create      Spec Create Command    — 建立新功能規格
+/spec-execute     Spec Execute Command   — 執行任務實作
+/spec-steering-setup  Steering Setup    — 設定專案導向文件
+/spec-status      Spec Status Command   — 查詢當前進度
+/spec-list        Spec List Command     — 列出所有規格
+
+/bug-create       Bug Create Command    — 記錄 Bug 報告
+/bug-fix          Bug Fix Command       — 執行 Bug 修復
+/bug-status       Bug Status Command    — 查詢 Bug 狀態
+/bug-analyze      Bug Analyze Command   — 根因分析
+/bug-verify       Bug Verify Command    — 驗證修復結果" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="text"><code><span class="line"><span>/spec-create      Spec Create Command    — 建立新功能規格</span></span>
+<span class="line"><span>/spec-execute     Spec Execute Command   — 執行任務實作</span></span>
+<span class="line"><span>/spec-steering-setup  Steering Setup    — 設定專案導向文件</span></span>
+<span class="line"><span>/spec-status      Spec Status Command   — 查詢當前進度</span></span>
+<span class="line"><span>/spec-list        Spec List Command     — 列出所有規格</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>/bug-create       Bug Create Command    — 記錄 Bug 報告</span></span>
+<span class="line"><span>/bug-fix          Bug Fix Command       — 執行 Bug 修復</span></span>
+<span class="line"><span>/bug-status       Bug Status Command    — 查詢 Bug 狀態</span></span>
+<span class="line"><span>/bug-analyze      Bug Analyze Command   — 根因分析</span></span>
+<span class="line"><span>/bug-verify       Bug Verify Command    — 驗證修復結果</span></span></code></pre> </div> </div>   <div class="call tip"> <span class="ci">💡</span> <div> <strong>推薦使用 MCP 方式安裝</strong> <p>使用 <code>claude mcp add</code> 方式安裝的優點是，你不需要在每個專案都重新執行初始化腳本；MCP Server 啟動後，所有 Claude Code 對話都可以直接使用這套指令。缺點是 <code>.claude/commands/</code> 目錄下不會有本地指令檔案，需透過 MCP 調用。</p> </div> </div> <h2>三、Spec Workflow 實戰：建立新功能規格</h2> <h3>Step 1：建立功能規格（/spec-create）</h3> <p>使用 <code>/spec-create &lt;feature-name&gt;</code> 啟動規格建立流程。關鍵技巧：<strong>一開始就把需求寫得越詳細越好</strong>，AI 的產出品質直接取決於你的輸入品質。</p> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>/spec-create 指令範例</span> <button class="cb-copy" data-code="/spec-create task-management-service-v1
+&quot;
+用 spec workflow，建立第一版的 Task Management Platform，
+需要以下 WebAPI 功能：
+
+1. 調用端呼叫建立任務 API，API 在 Queue 建立任務資訊
+2. 調用端呼叫取出任務 API，API 從 Queue 取出並寫入資料庫
+3. 調用端呼叫執行任務 API，API 從 DB 取出含 Callback 的任務資訊
+4. 調用端使用 HttpClient 呼叫 Callback API
+&quot;" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="bash"><code><span class="line"><span style="color:#61AFEF">/spec-create</span><span style="color:#98C379"> task-management-service-v1</span></span>
+<span class="line"><span style="color:#61AFEF">"</span></span>
+<span class="line"><span style="color:#61AFEF">用 spec workflow，建立第一版的 Task Management Platform，</span></span>
+<span class="line"><span style="color:#61AFEF">需要以下 WebAPI 功能：</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#61AFEF">1. 調用端呼叫建立任務 API，API 在 Queue 建立任務資訊</span></span>
+<span class="line"><span style="color:#61AFEF">2. 調用端呼叫取出任務 API，API 從 Queue 取出並寫入資料庫</span></span>
+<span class="line"><span style="color:#61AFEF">3. 調用端呼叫執行任務 API，API 從 DB 取出含 Callback 的任務資訊</span></span>
+<span class="line"><span style="color:#61AFEF">4. 調用端使用 HttpClient 呼叫 Callback API</span></span>
+<span class="line"><span style="color:#61AFEF">"</span></span></code></pre> </div> </div>   <p>AI 會依序生成以下三份文件，<strong>每份都需要你審核確認後才進入下一步</strong>：</p> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>Spec 資料夾結構</span> <button class="cb-copy" data-code=".claude/
+└── specs/
+    └── task-management-service-v1/
+        ├── requirements.md   # 用戶故事 + 驗收標準
+        ├── design.md         # 技術架構 + 流程圖
+        └── tasks.md          # 原子化任務清單
+
+.workflow-confirmations.json  # 階段進度追蹤" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="text"><code><span class="line"><span>.claude/</span></span>
+<span class="line"><span>└── specs/</span></span>
+<span class="line"><span>    └── task-management-service-v1/</span></span>
+<span class="line"><span>        ├── requirements.md   # 用戶故事 + 驗收標準</span></span>
+<span class="line"><span>        ├── design.md         # 技術架構 + 流程圖</span></span>
+<span class="line"><span>        └── tasks.md          # 原子化任務清單</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>.workflow-confirmations.json  # 階段進度追蹤</span></span></code></pre> </div> </div>   <h3>Step 2：逐階段審核並繼續</h3> <p>這是 SDD 流程中最關鍵、也最需要工程師主動參與的步驟：</p> <ul> <li>審核 <code>requirements.md</code>（用戶故事 + 驗收標準）→ 確認後輸入「繼續」</li> <li>審核 <code>design.md</code>（技術架構 + 流程圖）→ 確認後輸入「繼續」</li> <li>審核 <code>tasks.md</code>（原子化任務清單）→ 確認後開始實作</li> </ul> <div class="call warn"> <span class="ci">⚠️</span> <div> <strong>審核不是走過場</strong> <p>許多人養成習慣，看到 AI 生成文件就直接按「繼續」。但 SDD 的核心價值正在於<strong>你的審查判斷</strong>。如果 <code>design.md</code> 中的架構有問題，現在糾正只需要改幾行 Markdown；等到程式碼全寫完再改，代價是 10 倍。請認真閱讀每份文件，有疑問就直接告訴 AI 要怎麼修改。</p> </div> </div> <h3>Step 3：執行實作（/spec-execute）</h3> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>/spec-execute 指令範例</span> <button class="cb-copy" data-code="# 查看當前所有規格
+/spec-list
+
+# 執行特定任務（task-id 來自 tasks.md）
+/spec-execute 1 task-management-service-v1
+
+# 繼續進行下一步
+spec workflow 繼續下一步" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="bash"><code><span class="line"><span style="color:#7F848E;font-style:italic"># 查看當前所有規格</span></span>
+<span class="line"><span style="color:#61AFEF">/spec-list</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># 執行特定任務（task-id 來自 tasks.md）</span></span>
+<span class="line"><span style="color:#61AFEF">/spec-execute</span><span style="color:#D19A66"> 1</span><span style="color:#98C379"> task-management-service-v1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># 繼續進行下一步</span></span>
+<span class="line"><span style="color:#61AFEF">spec</span><span style="color:#98C379"> workflow</span><span style="color:#98C379"> 繼續下一步</span></span></code></pre> </div> </div>   <h2>四、整合你的開發規範</h2> <p>Spec Workflow 最強大的地方是能夠<strong>無縫整合你自己的編碼規範和團隊慣例</strong>。在開始前，透過 Claude Code 的記憶功能注入約束：</p> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>注入專案約束與代碼風格</span> <button class="cb-copy" data-code="# 開始前先注入記憶（# 短期記憶功能）
+- 有關 spec workflow 的文檔放在 ./.spec 資料夾
+- 編碼原則要參考 ./.specs/code_style.md
+
+# 引入參考範例，讓 AI 了解你的代碼風格
+使用 sub-module 方式把 https://github.com/yourteam/api.template.git
+放到 ./.specs/examples 資料夾，
+並將原則萃取寫入 ./.specs/code_style.md" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="bash"><code><span class="line"><span style="color:#7F848E;font-style:italic"># 開始前先注入記憶（# 短期記憶功能）</span></span>
+<span class="line"><span style="color:#61AFEF">-</span><span style="color:#98C379"> 有關</span><span style="color:#98C379"> spec</span><span style="color:#98C379"> workflow</span><span style="color:#98C379"> 的文檔放在</span><span style="color:#98C379"> ./.spec</span><span style="color:#98C379"> 資料夾</span></span>
+<span class="line"><span style="color:#61AFEF">-</span><span style="color:#98C379"> 編碼原則要參考</span><span style="color:#98C379"> ./.specs/code_style.md</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># 引入參考範例，讓 AI 了解你的代碼風格</span></span>
+<span class="line"><span style="color:#61AFEF">使用</span><span style="color:#98C379"> sub-module</span><span style="color:#98C379"> 方式把</span><span style="color:#98C379"> https://github.com/yourteam/api.template.git</span></span>
+<span class="line"><span style="color:#61AFEF">放到</span><span style="color:#98C379"> ./.specs/examples</span><span style="color:#98C379"> 資料夾，</span></span>
+<span class="line"><span style="color:#61AFEF">並將原則萃取寫入</span><span style="color:#98C379"> ./.specs/code_style.md</span></span></code></pre> </div> </div>   <p>這樣一來，AI 在生成 <code>design.md</code> 和 <code>tasks.md</code> 時，就會自動參照你的代碼風格範本，不再產出與既有代碼庫格格不入的架構方案。</p> <h2>五、Bug Fix Workflow：系統性消滅問題</h2> <p>Bug Fix Workflow 的核心理念是：<strong>不允許 AI 在沒有診斷的情況下直接「修」Bug</strong>。標準流程強制要求先進行根因分析（Root Cause Analysis），確認根因後才執行修復，最後驗證。</p> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>Bug Fix Workflow 完整流程</span> <button class="cb-copy" data-code="/bug-create
+&quot;
+Bug 描述：用戶在結帳流程中，選擇信用卡付款後
+點擊確認按鈕無反應，Console 出現 TypeError: Cannot read
+property 'amount' of undefined
+
+重現步驟：
+1. 登入後將商品加入購物車
+2. 進入結帳頁面
+3. 選擇「信用卡」付款方式
+4. 點擊「確認付款」按鈕
+&quot;
+
+# AI 分析根因後，執行修復
+/bug-fix
+
+# 驗證修復結果
+/bug-verify" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="bash"><code><span class="line"><span style="color:#61AFEF">/bug-create</span></span>
+<span class="line"><span style="color:#61AFEF">"</span></span>
+<span class="line"><span style="color:#61AFEF">Bug 描述：用戶在結帳流程中，選擇信用卡付款後</span></span>
+<span class="line"><span style="color:#61AFEF">點擊確認按鈕無反應，Console 出現 TypeError: Cannot read</span></span>
+<span class="line"><span style="color:#61AFEF">property 'amount' of undefined</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#61AFEF">重現步驟：</span></span>
+<span class="line"><span style="color:#61AFEF">1. 登入後將商品加入購物車</span></span>
+<span class="line"><span style="color:#61AFEF">2. 進入結帳頁面</span></span>
+<span class="line"><span style="color:#61AFEF">3. 選擇「信用卡」付款方式</span></span>
+<span class="line"><span style="color:#61AFEF">4. 點擊「確認付款」按鈕</span></span>
+<span class="line"><span style="color:#61AFEF">"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># AI 分析根因後，執行修復</span></span>
+<span class="line"><span style="color:#61AFEF">/bug-fix</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># 驗證修復結果</span></span>
+<span class="line"><span style="color:#61AFEF">/bug-verify</span></span></code></pre> </div> </div>   <div class="call tip"> <span class="ci">💡</span> <div> <strong>Bug Fix Workflow 的隱藏價值：知識沉澱</strong> <p>每次 Bug 修復流程都會在 <code>.claude/specs/</code> 留下完整記錄：問題描述、根因分析、修復方案、驗證結果。這些記錄隨著時間累積，成為你的團隊最有價值的「失敗資料庫」——讓未來同類型 Bug 的修復速度呈指數級提升。</p> </div> </div> <h2>六、進度跨對話恢復</h2> <p>Spec Workflow 的 <code>.workflow-confirmations.json</code> 進度持久化機制解決了 Claude Code 最令人頭痛的問題之一：<strong>對話中斷後的上下文丟失</strong>。當你需要繼續先前未完成的規格流程時，只需要：</p> <ul> <li>開啟新對話（或繼續同一對話）</li> <li>輸入 <code>spec workflow 繼續下一步</code></li> <li>AI 會讀取進度文件，報告當前狀態，並從正確的階段繼續</li> </ul> <p>這個設計讓 SDD 工作流程的<strong>可持續性</strong>大幅提升，再也不用怕一個複雜功能開到一半，下次打開就找不到頭緒。</p>  </div> <nav class="cnav" data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch09-kiro-tessl" class="prev" data-astro-cid-mw7aashj> <span class="nd" data-astro-cid-mw7aashj>← 上一章</span> <span class="nt" data-astro-cid-mw7aashj>Kiro 與 Tessl 框架：輕量化任務與代碼完全生成</span> </a> <a href="/spec-driven-development/ch11-claude-code-pm" class="next" data-astro-cid-mw7aashj> <span class="nd" data-astro-cid-mw7aashj>下一章 →</span> <span class="nt" data-astro-cid-mw7aashj>打造專屬的 AI PM 與 AI Architect 協作模式</span> </a> </nav> </main> </div> <script>
+    // Theme
+    const html = document.documentElement;
+    const tt = document.getElementById('tt');
+    const isun = document.getElementById('isun');
+    const imoon = document.getElementById('imoon');
+    function syncIcons() {
+      const dk = html.classList.contains('dark');
+      isun.style.display = dk ? 'block' : 'none';
+      imoon.style.display = dk ? 'none' : 'block';
+    }
+    syncIcons();
+    tt?.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.setItem('cc-theme', html.classList.contains('dark') ? 'dark' : 'light');
+      syncIcons();
+    });
+
+    // Progress
+    const pb = document.getElementById('pb');
+    window.addEventListener('scroll', () => {
+      const t = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = t > 0 ? `${(window.scrollY / t) * 100}%` : '0%';
+    }, { passive: true });
+
+    // Sidebar part toggles
+    document.querySelectorAll('.pt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.pid;
+        const list = document.querySelector(`[data-pl="${id}"]`);
+        btn.classList.toggle('open');
+        list?.classList.toggle('closed');
+      });
+    });
+
+    // Mobile menu
+    const sb = document.getElementById('sb');
+    const ov = document.getElementById('ov');
+    const mb = document.getElementById('mbtn');
+    const open = () => { sb.classList.add('open'); ov.classList.add('open'); document.body.style.overflow='hidden'; };
+    const close = () => { sb.classList.remove('open'); ov.classList.remove('open'); document.body.style.overflow=''; };
+    mb?.addEventListener('click', open);
+    ov?.addEventListener('click', close);
+  </script> </body> 

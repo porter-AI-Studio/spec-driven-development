@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="zh-TW" data-astro-cid-mw7aashj> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SDD 與傳統開發方法論的本質差異 | </title><link rel="stylesheet" href="/spec-driven-development/_astro/DocsLayout.BldRaKia.css">
+<style>.cb-wrap[data-astro-cid-jgrc2lfe]{margin-bottom:1.25rem}.cb-bar[data-astro-cid-jgrc2lfe]{display:flex;align-items:center;justify-content:space-between;background:#1a1a2e;border-radius:6px 6px 0 0;border:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.05);padding:.18rem .5rem .18rem .75rem;min-height:1.8rem}.cb-label[data-astro-cid-jgrc2lfe]{color:#a6adc8;font-family:Fira Code,Cascadia Code,Consolas,monospace;font-size:.73rem;letter-spacing:.04em}.cb-inner[data-astro-cid-jgrc2lfe] pre{border-radius:0 0 8px 8px!important;margin-bottom:0!important}.cb-copy[data-astro-cid-jgrc2lfe]{background:#ffffff14;color:#888;border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:.15rem .55rem;font-size:.7rem;cursor:pointer;transition:all .15s;flex-shrink:0}.cb-copy[data-astro-cid-jgrc2lfe]:hover{background:#ffffff2e;color:#fff}.cb-copy[data-astro-cid-jgrc2lfe].copied{color:#4ec9b0;border-color:#4ec9b0}
+</style></head>SDD 完全指南 <meta name="description" content="對比 SDD 與傳統開發方法論的哲學差異。探討 SDD 作為「現代瀑布流精神復興」如何與敏捷迭代、測試驅動開發 (TDD) 及行為驅動開發 (BDD) 進行融合。"> <link rel="icon" href="/spec-driven-development/favicon.svg" type="image/svg+xml"> <script>
+    (function () {
+      const s = localStorage.getItem('cc-theme');
+      const d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (s === 'dark' || (!s && d)) document.documentElement.classList.add('dark');
+    })();
+  </script>  </html> <body data-astro-cid-mw7aashj> <div id="pb" data-astro-cid-mw7aashj></div> <header data-astro-cid-mw7aashj> <div class="hi" data-astro-cid-mw7aashj> <div class="hl" data-astro-cid-mw7aashj> <button id="mbtn" class="ibtn" aria-label="選單" data-astro-cid-mw7aashj> <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" data-astro-cid-mw7aashj></path> </svg> </button> <a href="/spec-driven-development/" class="site-name" data-astro-cid-mw7aashj> <span class="logo" data-astro-cid-mw7aashj>SDD</span>&nbsp;&nbsp;SDD 完全指南
+</a> </div> <div class="hr" data-astro-cid-mw7aashj> <button id="tt" class="ibtn" aria-label="切換主題" data-astro-cid-mw7aashj> <svg id="isun" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z" data-astro-cid-mw7aashj></path> </svg> <svg id="imoon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646z" data-astro-cid-mw7aashj></path> </svg> </button> </div> </div> </header> <div id="layout" data-astro-cid-mw7aashj> <nav id="sb" data-astro-cid-mw7aashj> <div class="np" data-astro-cid-mw7aashj> <button class="pt open" data-pid="1" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 1：規格驅動開發 (SDD) 的崛起與思維變革</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl" data-pl="1" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch01-vibe-vs-sdd" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>1.</span> <span data-astro-cid-mw7aashj>從 Vibe Coding 到 SDD：秩序與混亂的對決</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch02-intro" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>2.</span> <span data-astro-cid-mw7aashj>什麼是規格驅動開發 (SDD)？</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch03-levels" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>3.</span> <span data-astro-cid-mw7aashj>SDD 的三種實踐層次：Spec-first、Spec-anchored 到 Spec-as-source</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch04-difference" class="active" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>4.</span> <span data-astro-cid-mw7aashj>SDD 與傳統開發方法論 (Agile, TDD, Waterfall) 的本質差異</span>  </a> </li> </ul> </div><div class="np" data-astro-cid-mw7aashj> <button class="pt open" data-pid="2" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 2：SDD 實戰方法與規格寫作指南</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl" data-pl="2" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch05-workflow" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>5.</span> <span data-astro-cid-mw7aashj>SDD 標準開發流程：從 PRD、UI/UX 到架構拆解</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch06-writing-specs" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>6.</span> <span data-astro-cid-mw7aashj>如何撰寫高品質的規格文件與 Design Tokens</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch07-legacy-systems" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>7.</span> <span data-astro-cid-mw7aashj>處理遺留系統 (Legacy) 的 SDD 現代化策略</span>  </a> </li> </ul> </div><div class="np" data-astro-cid-mw7aashj> <button class="pt open" data-pid="3" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 3：主流 SDD 工具鏈：Spec-Kit、Kiro 與 Tessl</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl" data-pl="3" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch08-spec-kit" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>8.</span> <span data-astro-cid-mw7aashj>GitHub Spec-Kit 實戰：五大指令建構結構化開發</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch09-kiro-tessl" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>9.</span> <span data-astro-cid-mw7aashj>Kiro 與 Tessl 框架：輕量化任務與代碼完全生成</span>  </a> </li> </ul> </div><div class="np" data-astro-cid-mw7aashj> <button class="pt" data-pid="4" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 4：AI Agent (Claude Code) 深度整合</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl closed" data-pl="4" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch10-claude-spec-workflow" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>10.</span> <span data-astro-cid-mw7aashj>透過 Claude Code 實現 Spec Workflow 最佳實踐</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch11-claude-code-pm" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>11.</span> <span data-astro-cid-mw7aashj>打造專屬的 AI PM 與 AI Architect 協作模式</span>  </a> </li> </ul> </div><div class="np" data-astro-cid-mw7aashj> <button class="pt" data-pid="5" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 5：附錄</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl closed" data-pl="5" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/about" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>12.</span> <span data-astro-cid-mw7aashj>關於作者</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/glossary" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>13.</span> <span data-astro-cid-mw7aashj>名詞解釋</span>  </a> </li> </ul> </div> </nav> <div id="ov" data-astro-cid-mw7aashj></div> <main data-astro-cid-mw7aashj> <div class="cb" data-astro-cid-mw7aashj>  <span class="clabel">第 4 章 · Part 1：規格驅動開發 (SDD) 的崛起與思維變革</span> <h1>SDD 與傳統開發方法論的本質差異</h1> <p class="cdesc">探討 SDD 在軟體工程光譜中的定位，以及 AI 如何打破「規格書必定過期」的歷史宿命。</p> <p>在過去的數十年中，軟體工程學界為了提升專案成功率，推出了各式各樣的方法論。從早期的瀑布流 (Waterfall)，到近代統治業界的敏捷開發 (Agile)，再到極客們推崇的測試驅動開發 (TDD) 與行為驅動開發 (BDD)。而在 AI 協作的今天，規格驅動開發 (SDD) 的出現，重新定義了這些方法論之間的關係。</p> <h2>一、五大軟體開發方法論大對決</h2> <p>為了看清 SDD 的全貌，我們首先將它與傳統的四大方法論放在一起進行多維度比較：</p> <table> <thead> <tr> <th>方法論</th> <th>核心驅動要素</th> <th>核心哲學</th> <th>AI 協作中的角色</th> </tr> </thead> <tbody> <tr> <td><strong>瀑布流 (Waterfall)</strong></td> <td>階段性文檔</td> <td>計畫先行，線性可控</td> <td>不適用，AI 需要快速反饋</td> </tr> <tr> <td><strong>敏捷開發 (Agile)</strong></td> <td>工作軟體與迭代</td> <td>擁抱變化，持續交付</td> <td>加速迭代，但易失去架構控制</td> </tr> <tr> <td><strong>TDD (測試驅動)</strong></td> <td>單元測試程式碼</td> <td>測試先行，代碼是否「做對」</td> <td>AI 產出高覆蓋率測試的利器</td> </tr> <tr> <td><strong>BDD (行為驅動)</strong></td> <td>用戶行為與情境描述</td> <td>溝通先行，是否做「對的事」</td> <td>幫助 AI 理解軟體的真實商業價值</td> </tr> <tr> <td><strong>SDD (規格驅動)</strong></td> <td>結構化規格文件</td> <td>意圖與約束先行，按圖施工</td> <td><strong>人機溝通合約與幻覺安全閥</strong></td> </tr> </tbody> </table> <h2>二、SDD 是銀子彈嗎？AI 时代的落地背景</h2> <p>「規格書在寫完的那天起就開始過期。」這是所有軟體工程師都耳熟能詳的痛點。在傳統團隊中，寫文件費時費力，且隨著需求變更，程式碼快速更新，但沒有人有空回過頭修改文檔。久而久之，文檔與程式碼脫節，文檔變成了廢紙。這也是為什麼敏捷宣言宣稱「工作軟體重於完整文件」的原因。</p> <p>那麼，<strong>SDD 是不是又一個華而不實的銀子彈？</strong></p> <div class="call tip"> <span class="ci">💡</span> <div> <strong>為什麼 SDD 在 AI 時代終於行得通？</strong> <p>答案在於：<strong>AI 讀寫文檔與比對代碼的速度是人類的數萬倍</strong>。在 SDD 流程下，當代碼發生變更時，AI Agent 可以被賦予自動比對、更新規格文件的任務。這種「維護文檔」的繁重勞力被下放給了 AI，使得「規格文件始終與代碼保持 100% 同步」在工程實踐上首次變得可行、低成本且高回報。</p> </div> </div> <h2>三、人機協同的安全雙螺旋：SDD 與 TDD/BDD 的融合</h2> <figure class="ss"> 
+<svg viewBox="0 0 800 310" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-c4" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--accent)" />
+    </marker>
+  </defs>
+
+  <text x="400" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="bold" fill="var(--text)">SDD × BDD × TDD 安全雙螺旋流程</text>
+
+  <!-- BDD 層 -->
+  <rect x="40" y="50" width="720" height="65" fill="var(--bg2)" stroke="var(--border)" stroke-width="2" rx="8"/>
+  <text x="60" y="78" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="var(--text)">BDD 層：定義價值 (Why &amp; What)</text>
+  <text x="60" y="98" font-family="system-ui, sans-serif" font-size="12" fill="var(--muted)">人類 + AI PM — 撰寫用戶故事，確認功能為使用者解决什麼問題</text>
+
+  <path d="M 400 115 L 400 145" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-c4)"/>
+
+  <!-- SDD 層（核心） -->
+  <rect x="40" y="150" width="720" height="65" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2" rx="8"/>
+  <text x="60" y="178" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="var(--accent)">SDD 層：制定規格與約束 (Constraints) ←→ 核心層</text>
+  <text x="60" y="198" font-family="system-ui, sans-serif" font-size="12" fill="var(--muted)">架構師定義不妥協的技術規格（DB 限制、安全性指標、效能要求），鎖定任務邊界</text>
+
+  <path d="M 400 215 L 400 245" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-c4)"/>
+
+  <!-- TDD 層 -->
+  <rect x="40" y="250" width="720" height="50" fill="var(--bg2)" stroke="var(--border)" stroke-width="2" rx="8"/>
+  <text x="60" y="273" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="var(--text)">TDD 層：驗證正確性 (Correctness)</text>
+  <text x="60" y="292" font-family="system-ui, sans-serif" font-size="12" fill="var(--muted)">AI 根據規格先生成單元測試，實作代碼直到全部測試通過</text>
+</svg>
+ <figcaption>BDD 定義价值 → SDD 制定規格約束 → TDD 驗證正確性：三層安全雙螺旋</figcaption> </figure> <p>SDD 並非要取代 TDD 或 BDD，相反地，它們在 AI 時代形成了一種強大的互補關係，構成了一套<strong>「安全雙螺旋」</strong>的防護網：</p> <ol> <li><strong>BDD 定義價值 (Why & What)</strong>：人類與 AI PM 撰寫用戶故事，明確這項功能要為使用者解決什麼問題。</li> <li><strong>SDD 制定規格與約束 (Constraints)</strong>：系統架構師定義不妥協的技術規格（如資料庫限制、安全性指標、效能要求），並鎖定任務邊界。</li> <li><strong>TDD 驗證正確性 (Correctness)</strong>：在 AI 動手寫代碼前，要求 AI 根據規格文件 (Spec) <strong>先生成單元測試 (Test-first)</strong>。</li> <li><strong>實作與重構 (Implement)</strong>：AI 撰寫程式碼，直到所有測試案例 100% 通過。</li> </ol> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>SDD 與 TDD 的融合工作流</span> <button class="cb-copy" data-code="// 1. SDD 階段：在 spec.md 中定義邊界約束
+// &quot;大於 1000 元的訂單，折扣一律計算為 9 折，且折扣金額不得超過 200 元&quot;
+
+// 2. TDD 階段：在實作代碼前，先由 AI 產生對應的驗收測試
+test(&quot;訂單金額 1500 元，享有 150 元折扣&quot;, () => {
+  const result = calculateDiscount(1500);
+  expect(result).toBe(150);
+});
+
+test(&quot;訂單金額 3000 元，折扣金額上限為 200 元&quot;, () => {
+  const result = calculateDiscount(3000);
+  expect(result).toBe(200);
+});
+" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="javascript"><code><span class="line"><span style="color:#7F848E;font-style:italic">// 1. SDD 階段：在 spec.md 中定義邊界約束</span></span>
+<span class="line"><span style="color:#7F848E;font-style:italic">// "大於 1000 元的訂單，折扣一律計算為 9 折，且折扣金額不得超過 200 元"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic">// 2. TDD 階段：在實作代碼前，先由 AI 產生對應的驗收測試</span></span>
+<span class="line"><span style="color:#61AFEF">test</span><span style="color:#ABB2BF">(</span><span style="color:#98C379">"訂單金額 1500 元，享有 150 元折扣"</span><span style="color:#ABB2BF">, () </span><span style="color:#C678DD">=></span><span style="color:#ABB2BF"> {</span></span>
+<span class="line"><span style="color:#C678DD">  const</span><span style="color:#E5C07B"> result</span><span style="color:#56B6C2"> =</span><span style="color:#61AFEF"> calculateDiscount</span><span style="color:#ABB2BF">(</span><span style="color:#D19A66">1500</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#61AFEF">  expect</span><span style="color:#ABB2BF">(</span><span style="color:#E06C75">result</span><span style="color:#ABB2BF">).</span><span style="color:#61AFEF">toBe</span><span style="color:#ABB2BF">(</span><span style="color:#D19A66">150</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#ABB2BF">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#61AFEF">test</span><span style="color:#ABB2BF">(</span><span style="color:#98C379">"訂單金額 3000 元，折扣金額上限為 200 元"</span><span style="color:#ABB2BF">, () </span><span style="color:#C678DD">=></span><span style="color:#ABB2BF"> {</span></span>
+<span class="line"><span style="color:#C678DD">  const</span><span style="color:#E5C07B"> result</span><span style="color:#56B6C2"> =</span><span style="color:#61AFEF"> calculateDiscount</span><span style="color:#ABB2BF">(</span><span style="color:#D19A66">3000</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#61AFEF">  expect</span><span style="color:#ABB2BF">(</span><span style="color:#E06C75">result</span><span style="color:#ABB2BF">).</span><span style="color:#61AFEF">toBe</span><span style="color:#ABB2BF">(</span><span style="color:#D19A66">200</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#ABB2BF">});</span></span></code></pre> </div> </div>  <script type="module">document.querySelectorAll(".cb-copy").forEach(e=>{e.addEventListener("click",()=>{const t=e.dataset.code;t&&navigator.clipboard.writeText(t).then(()=>{e.textContent="已複製!",e.classList.add("copied"),setTimeout(()=>{e.textContent="複製",e.classList.remove("copied")},2e3)})})});</script> <p>透過將 SDD 的「架構約束」與 TDD 的「自動化驗收」相結合，我們在最上層有了導航的設計圖，在最底層有了檢驗安全性的雷達。這使得整個開發過程在 AI 自動化執行時，依然高度安全、透明且可控。</p>  </div> <nav class="cnav" data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch03-levels" class="prev" data-astro-cid-mw7aashj> <span class="nd" data-astro-cid-mw7aashj>← 上一章</span> <span class="nt" data-astro-cid-mw7aashj>SDD 的三種實踐層次：Spec-first、Spec-anchored 到 Spec-as-source</span> </a> <a href="/spec-driven-development/ch05-workflow" class="next" data-astro-cid-mw7aashj> <span class="nd" data-astro-cid-mw7aashj>下一章 →</span> <span class="nt" data-astro-cid-mw7aashj>SDD 標準開發流程：從 PRD、UI/UX 到架構拆解</span> </a> </nav> </main> </div> <script>
+    // Theme
+    const html = document.documentElement;
+    const tt = document.getElementById('tt');
+    const isun = document.getElementById('isun');
+    const imoon = document.getElementById('imoon');
+    function syncIcons() {
+      const dk = html.classList.contains('dark');
+      isun.style.display = dk ? 'block' : 'none';
+      imoon.style.display = dk ? 'none' : 'block';
+    }
+    syncIcons();
+    tt?.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.setItem('cc-theme', html.classList.contains('dark') ? 'dark' : 'light');
+      syncIcons();
+    });
+
+    // Progress
+    const pb = document.getElementById('pb');
+    window.addEventListener('scroll', () => {
+      const t = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = t > 0 ? `${(window.scrollY / t) * 100}%` : '0%';
+    }, { passive: true });
+
+    // Sidebar part toggles
+    document.querySelectorAll('.pt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.pid;
+        const list = document.querySelector(`[data-pl="${id}"]`);
+        btn.classList.toggle('open');
+        list?.classList.toggle('closed');
+      });
+    });
+
+    // Mobile menu
+    const sb = document.getElementById('sb');
+    const ov = document.getElementById('ov');
+    const mb = document.getElementById('mbtn');
+    const open = () => { sb.classList.add('open'); ov.classList.add('open'); document.body.style.overflow='hidden'; };
+    const close = () => { sb.classList.remove('open'); ov.classList.remove('open'); document.body.style.overflow=''; };
+    mb?.addEventListener('click', open);
+    ov?.addEventListener('click', close);
+  </script> </body> 

@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="zh-TW" data-astro-cid-mw7aashj> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GitHub Spec-Kit 實戰：五大指令建構結構化開發 | </title><link rel="stylesheet" href="/spec-driven-development/_astro/DocsLayout.BldRaKia.css">
+<style>.cb-wrap[data-astro-cid-jgrc2lfe]{margin-bottom:1.25rem}.cb-bar[data-astro-cid-jgrc2lfe]{display:flex;align-items:center;justify-content:space-between;background:#1a1a2e;border-radius:6px 6px 0 0;border:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.05);padding:.18rem .5rem .18rem .75rem;min-height:1.8rem}.cb-label[data-astro-cid-jgrc2lfe]{color:#a6adc8;font-family:Fira Code,Cascadia Code,Consolas,monospace;font-size:.73rem;letter-spacing:.04em}.cb-inner[data-astro-cid-jgrc2lfe] pre{border-radius:0 0 8px 8px!important;margin-bottom:0!important}.cb-copy[data-astro-cid-jgrc2lfe]{background:#ffffff14;color:#888;border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:.15rem .55rem;font-size:.7rem;cursor:pointer;transition:all .15s;flex-shrink:0}.cb-copy[data-astro-cid-jgrc2lfe]:hover{background:#ffffff2e;color:#fff}.cb-copy[data-astro-cid-jgrc2lfe].copied{color:#4ec9b0;border-color:#4ec9b0}
+</style></head>SDD 完全指南 <meta name="description" content="深入剖析 GitHub 開源工具 Spec Kit。掌握 /constitution (憲法約束)、/specify (需求)、/plan (技術方案)、/tasks (任務分解) 與 /implement (實作) 五大指令流程。"> <link rel="icon" href="/spec-driven-development/favicon.svg" type="image/svg+xml"> <script>
+    (function () {
+      const s = localStorage.getItem('cc-theme');
+      const d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (s === 'dark' || (!s && d)) document.documentElement.classList.add('dark');
+    })();
+  </script>  </html> <body data-astro-cid-mw7aashj> <div id="pb" data-astro-cid-mw7aashj></div> <header data-astro-cid-mw7aashj> <div class="hi" data-astro-cid-mw7aashj> <div class="hl" data-astro-cid-mw7aashj> <button id="mbtn" class="ibtn" aria-label="選單" data-astro-cid-mw7aashj> <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" data-astro-cid-mw7aashj></path> </svg> </button> <a href="/spec-driven-development/" class="site-name" data-astro-cid-mw7aashj> <span class="logo" data-astro-cid-mw7aashj>SDD</span>&nbsp;&nbsp;SDD 完全指南
+</a> </div> <div class="hr" data-astro-cid-mw7aashj> <button id="tt" class="ibtn" aria-label="切換主題" data-astro-cid-mw7aashj> <svg id="isun" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z" data-astro-cid-mw7aashj></path> </svg> <svg id="imoon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646z" data-astro-cid-mw7aashj></path> </svg> </button> </div> </div> </header> <div id="layout" data-astro-cid-mw7aashj> <nav id="sb" data-astro-cid-mw7aashj> <div class="np" data-astro-cid-mw7aashj> <button class="pt open" data-pid="1" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 1：規格驅動開發 (SDD) 的崛起與思維變革</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl" data-pl="1" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch01-vibe-vs-sdd" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>1.</span> <span data-astro-cid-mw7aashj>從 Vibe Coding 到 SDD：秩序與混亂的對決</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch02-intro" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>2.</span> <span data-astro-cid-mw7aashj>什麼是規格驅動開發 (SDD)？</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch03-levels" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>3.</span> <span data-astro-cid-mw7aashj>SDD 的三種實踐層次：Spec-first、Spec-anchored 到 Spec-as-source</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch04-difference" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>4.</span> <span data-astro-cid-mw7aashj>SDD 與傳統開發方法論 (Agile, TDD, Waterfall) 的本質差異</span>  </a> </li> </ul> </div><div class="np" data-astro-cid-mw7aashj> <button class="pt open" data-pid="2" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 2：SDD 實戰方法與規格寫作指南</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl" data-pl="2" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch05-workflow" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>5.</span> <span data-astro-cid-mw7aashj>SDD 標準開發流程：從 PRD、UI/UX 到架構拆解</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch06-writing-specs" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>6.</span> <span data-astro-cid-mw7aashj>如何撰寫高品質的規格文件與 Design Tokens</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch07-legacy-systems" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>7.</span> <span data-astro-cid-mw7aashj>處理遺留系統 (Legacy) 的 SDD 現代化策略</span>  </a> </li> </ul> </div><div class="np" data-astro-cid-mw7aashj> <button class="pt open" data-pid="3" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 3：主流 SDD 工具鏈：Spec-Kit、Kiro 與 Tessl</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl" data-pl="3" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch08-spec-kit" class="active" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>8.</span> <span data-astro-cid-mw7aashj>GitHub Spec-Kit 實戰：五大指令建構結構化開發</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch09-kiro-tessl" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>9.</span> <span data-astro-cid-mw7aashj>Kiro 與 Tessl 框架：輕量化任務與代碼完全生成</span>  </a> </li> </ul> </div><div class="np" data-astro-cid-mw7aashj> <button class="pt" data-pid="4" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 4：AI Agent (Claude Code) 深度整合</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl closed" data-pl="4" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch10-claude-spec-workflow" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>10.</span> <span data-astro-cid-mw7aashj>透過 Claude Code 實現 Spec Workflow 最佳實踐</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch11-claude-code-pm" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>11.</span> <span data-astro-cid-mw7aashj>打造專屬的 AI PM 與 AI Architect 協作模式</span>  </a> </li> </ul> </div><div class="np" data-astro-cid-mw7aashj> <button class="pt" data-pid="5" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 5：附錄</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl closed" data-pl="5" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/about" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>12.</span> <span data-astro-cid-mw7aashj>關於作者</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/glossary" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>13.</span> <span data-astro-cid-mw7aashj>名詞解釋</span>  </a> </li> </ul> </div> </nav> <div id="ov" data-astro-cid-mw7aashj></div> <main data-astro-cid-mw7aashj> <div class="cb" data-astro-cid-mw7aashj>  <span class="clabel">第 8 章 · Part 3：主流 SDD 工具鏈：Spec-Kit、Kiro 與 Tessl</span> <h1>GitHub Spec-Kit 實戰：五大指令建構結構化開發</h1> <p class="cdesc">當 GitHub 官方為 SDD 建立開源工具鏈，這意味著什麼？深入解析 spec-kit 的五大指令，以及如何以結構化流程取代「祈禱式開發」。</p> <p>如果說 SDD 是一種思維方式，那麼 <strong>Spec-Kit</strong> 就是 GitHub 為這種思維方式打造的官方工具箱。它以 CLI 形式發行，能為 Cursor、Claude Code、GitHub Copilot 等主流 AI 工具生成完整的工作區設置，並透過一套精心設計的<strong>斜線指令 (Slash Commands)</strong>，引導你走完完整的規格驅動開發流程。</p> <p>GitHub 在其部落格中這樣描述 Spec-Kit 的願景：<em>「規格不是靜態文件，而是隨專案演進的活化石。規格成為共同的真相來源。當某件事不合理時，你回到規格；當專案變得複雜時，你精煉它；當任務太大時，你拆解它。」</em></p> <h2>一、為什麼需要「分階段」的結構化流程？</h2> <p>在 Vibe Coding 模式下，開發者的工作流程幾乎是線性且不可預測的：想到什麼 → 描述給 AI → 祈禱 AI 理解 → 修修改改。這個流程有幾個根本性缺陷：</p> <ul> <li><strong>語意歧義無法消除</strong>：「幫我做一個購物車」可以有一百種實現方式。</li> <li><strong>脈絡丟失 (Context Drift)</strong>：隨著對話越來越長，AI 逐漸「忘記」最初的約束。</li> <li><strong>沒有審查節點</strong>：人類在過程中失去控制權，直到最後才發現方向跑偏。</li> </ul> <p>Spec-Kit 的解方是引入<strong>明確的閘道 (Gate) 機制</strong>：每個階段都有人類審查節點，你必須確認並精煉，才能進入下一階段。這使得 AI 的每一步輸出都可驗證、可糾偏。</p> <figure class="ss"> 
+<svg viewBox="0 0 800 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-c8" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--accent)" />
+    </marker>
+  </defs>
+  <rect x="40" y="80" width="110" height="40" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2" rx="4" />
+  <text x="95" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="var(--text)">/constitution</text>
+  <text x="95" y="145" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--muted)">專案憲章</text>
+
+  <path d="M 150 100 L 190 100" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-c8)"/>
+
+  <rect x="190" y="80" width="110" height="40" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2" rx="4" />
+  <text x="245" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="var(--text)">/specify</text>
+  <text x="245" y="145" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--muted)">需求規格</text>
+
+  <path d="M 300 100 L 340 100" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-c8)"/>
+  <rect x="310" y="65" width="20" height="20" fill="var(--bg)" stroke="var(--border)" stroke-width="1" rx="10"/>
+  <text x="320" y="80" text-anchor="middle" font-size="11">👤</text>
+
+  <rect x="340" y="80" width="110" height="40" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2" rx="4" />
+  <text x="395" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="var(--text)">/plan</text>
+  <text x="395" y="145" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--muted)">技術方案</text>
+
+  <path d="M 450 100 L 490 100" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-c8)"/>
+  <rect x="460" y="65" width="20" height="20" fill="var(--bg)" stroke="var(--border)" stroke-width="1" rx="10"/>
+  <text x="470" y="80" text-anchor="middle" font-size="11">👤</text>
+
+  <rect x="490" y="80" width="110" height="40" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2" rx="4" />
+  <text x="545" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="var(--text)">/tasks</text>
+  <text x="545" y="145" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--muted)">任務分解</text>
+
+  <path d="M 600 100 L 640 100" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-c8)"/>
+  <rect x="610" y="65" width="20" height="20" fill="var(--bg)" stroke="var(--border)" stroke-width="1" rx="10"/>
+  <text x="620" y="80" text-anchor="middle" font-size="11">👤</text>
+
+  <rect x="640" y="80" width="110" height="40" fill="var(--bg2)" stroke="var(--border)" stroke-width="2" rx="4" />
+  <text x="695" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="var(--text)">/implement</text>
+  <text x="695" y="145" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--muted)">代碼實作</text>
+
+  <text x="400" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="bold" fill="var(--text)">Spec-Kit 結構化流程與閘道</text>
+  <text x="400" y="190" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--muted)">👤 = 人類審查閘道 (Human-in-the-loop Gate)</text>
+</svg>
+ <figcaption>Spec-Kit 五大核心指令與閘道審查機制</figcaption> </figure> <h2>二、五大核心指令詳解</h2> <h3>① /speckit.constitution — 建立不可逾越的「專案憲法」</h3> <p>Constitution（憲章）是整個 Spec-Kit 流程的<strong>基石</strong>，也是其最有特色的設計。它本質上是一份超強力的 rules 文件，定義了 AI 在此專案中「永遠必須遵守」的原則，凌駕於所有後續指令之上。</p> <div class="call info"> <span class="ci">ℹ️</span> <div> <strong>憲章的四大功能</strong> <ol> <li><strong>約束 AI 行為</strong>：防止 AI 偏離專案標準（如語言規範、技術選型）。</li> <li><strong>確保一致性</strong>：保證所有功能遵循相同原則，即使跨越不同對話。</li> <li><strong>提高品質</strong>：建立不可妥協的品質底線（如 Lighthouse 90 分以上）。</li> <li><strong>統一團隊共識</strong>：讓 AI 生成的每一行代碼都符合你的工程文化。</li> </ol> </div> </div> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>/speckit.constitution 憲章範本</span> <button class="cb-copy" data-code="/speckit.constitution 制定以程式碼品質、使用者體驗一致性和效能要求為重點的原則
+
+# [專案名稱] 專案憲章
+
+## 核心原則
+
+### I. 程式碼品質優先
+所有程式碼必須遵循最佳實踐和編碼標準；使用 ESLint 和 Prettier
+進行程式碼規範檢查；所有功能必須有對應的單元測試。
+
+**理由**: 高品質的程式碼確保專案的長期維護性和擴展性。
+
+### II. 效能要求 (不可協商)
+頁面首次載入時間必須在 3 秒內完成；互動響應時間不得超過 100 毫秒；
+Lighthouse 效能評分必須達到 90 分以上。
+
+### III. 技術標準
+使用 JavaScript ES6+ 語法；模組化架構；API 設計遵循 RESTful 原則。
+
+## 治理
+憲章優先於所有其他開發實踐；憲章修改需要團隊討論和批准。" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="markdown"><code><span class="line"><span style="color:#ABB2BF">/speckit.constitution 制定以程式碼品質、使用者體驗一致性和效能要求為重點的原則</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75"># [</span><span style="color:#61AFEF">專案名稱</span><span style="color:#E06C75">] 專案憲章</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">## 核心原則</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">### I. 程式碼品質優先</span></span>
+<span class="line"><span style="color:#ABB2BF">所有程式碼必須遵循最佳實踐和編碼標準；使用 ESLint 和 Prettier</span></span>
+<span class="line"><span style="color:#ABB2BF">進行程式碼規範檢查；所有功能必須有對應的單元測試。</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D19A66">**理由**</span><span style="color:#ABB2BF">: 高品質的程式碼確保專案的長期維護性和擴展性。</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">### II. 效能要求 (不可協商)</span></span>
+<span class="line"><span style="color:#ABB2BF">頁面首次載入時間必須在 3 秒內完成；互動響應時間不得超過 100 毫秒；</span></span>
+<span class="line"><span style="color:#ABB2BF">Lighthouse 效能評分必須達到 90 分以上。</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">### III. 技術標準</span></span>
+<span class="line"><span style="color:#ABB2BF">使用 JavaScript ES6+ 語法；模組化架構；API 設計遵循 RESTful 原則。</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">## 治理</span></span>
+<span class="line"><span style="color:#ABB2BF">憲章優先於所有其他開發實踐；憲章修改需要團隊討論和批准。</span></span></code></pre> </div> </div>  <script type="module">document.querySelectorAll(".cb-copy").forEach(e=>{e.addEventListener("click",()=>{const t=e.dataset.code;t&&navigator.clipboard.writeText(t).then(()=>{e.textContent="已複製!",e.classList.add("copied"),setTimeout(()=>{e.textContent="複製",e.classList.remove("copied")},2e3)})})});</script> <h3>② /speckit.specify — 用使用者語言定義「什麼」</h3> <p>Specify 階段的唯一目標：<strong>完全避免技術細節，專注於使用者需求和商業價值</strong>。這是 SDD 最反直覺的地方——你不能說「用 Vue.js 建立 SPA」，你只能說「讓使用者快速記錄日常支出」。</p> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>/speckit.specify 需求規格範本</span> <button class="cb-copy" data-code="/speckit.specify 建立個人記帳 APP
+
+## 目標使用者：個人用戶，想要簡單追蹤日常支出
+
+## 核心問題：現有記帳工具太複雜，使用者需要一個更簡單的解決方案
+
+## 主要功能：
+1. 快速記錄收入和支出
+2. 按類別分類（食物、交通、娛樂等）
+3. 查看每月支出統計
+4. 設定預算提醒
+
+## 成功標準：
+- 記錄一筆支出在 30 秒內完成
+- 支援離線使用
+
+## 範圍外：
+- 不做投資理財功能
+- 不支援多人協作" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="markdown"><code><span class="line"><span style="color:#ABB2BF">/speckit.specify 建立個人記帳 APP</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">## 目標使用者：個人用戶，想要簡單追蹤日常支出</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">## 核心問題：現有記帳工具太複雜，使用者需要一個更簡單的解決方案</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">## 主要功能：</span></span>
+<span class="line"><span style="color:#E5C07B">1.</span><span style="color:#ABB2BF"> 快速記錄收入和支出</span></span>
+<span class="line"><span style="color:#E5C07B">2.</span><span style="color:#ABB2BF"> 按類別分類（食物、交通、娛樂等）</span></span>
+<span class="line"><span style="color:#E5C07B">3.</span><span style="color:#ABB2BF"> 查看每月支出統計</span></span>
+<span class="line"><span style="color:#E5C07B">4.</span><span style="color:#ABB2BF"> 設定預算提醒</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">## 成功標準：</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> 記錄一筆支出在 30 秒內完成</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> 支援離線使用</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">## 範圍外：</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> 不做投資理財功能</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> 不支援多人協作</span></span></code></pre> </div> </div>   <div class="call tip"> <span class="ci">💡</span> <div> <strong>Specify 四大寫作技巧</strong> <ul> <li><strong>使用具體數字</strong>：「記錄一筆支出在 30 秒內完成」而非「要很快」。</li> <li><strong>明確定義使用者</strong>：「個人用戶，想要簡單追蹤支出」而非「給所有人使用」。</li> <li><strong>說明商業價值</strong>：解釋為什麼需要這個功能，而不只是描述功能本身。</li> <li><strong>設定可測量標準</strong>：用數字和時間量化成功標準，讓驗收有客觀依據。</li> </ul> </div> </div> <h3>③ /speckit.plan — 制定「如何」實現的技術方案</h3> <p>Plan 階段才是引入技術細節的時機。它根據 Specify 產出的需求規格，制定具體的技術架構、資料模型、API 設計等。</p> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>/speckit.plan 技術方案範本</span> <button class="cb-copy" data-code="/speckit.plan 個人記帳應用技術實作方案
+
+## 技術架構：
+- 前端：Vue.js 3 + Vite 單頁應用
+- 資料儲存：本地 IndexedDB
+- 圖表：Chart.js 視覺化統計
+- PWA：支援離線使用和安裝
+
+## 介面設計原則：
+- 極簡風格：主畫面只顯示「新增」按鈕和當月總計
+- 一鍵操作：常用分類放在首頁快速按鈕
+- 視覺化優先：用圓餅圖和柱狀圖顯示統計
+
+## 安全考量：
+- 本地資料加密儲存
+- 雲端同步使用 JWT 認證" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="markdown"><code><span class="line"><span style="color:#ABB2BF">/speckit.plan 個人記帳應用技術實作方案</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">## 技術架構：</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> 前端：Vue.js 3 + Vite 單頁應用</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> 資料儲存：本地 IndexedDB</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> 圖表：Chart.js 視覺化統計</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> PWA：支援離線使用和安裝</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">## 介面設計原則：</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> 極簡風格：主畫面只顯示「新增」按鈕和當月總計</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> 一鍵操作：常用分類放在首頁快速按鈕</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> 視覺化優先：用圓餅圖和柱狀圖顯示統計</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">## 安全考量：</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> 本地資料加密儲存</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> 雲端同步使用 JWT 認證</span></span></code></pre> </div> </div>   <h3>④ /speckit.tasks — 原子化任務分解</h3> <p>Tasks 是 Spec-Kit 最接地氣的指令：將龐大的規格分解為每個 2~4 小時可完成的<strong>原子化任務</strong>，每個任務都有明確的驗收標準，並標記哪些任務可以<strong>並行執行</strong>。</p> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>/speckit.tasks 任務分解範本</span> <button class="cb-copy" data-code="/speckit.tasks 將上述規格和計劃分解為具體開發任務
+
+## 每個任務應該：
+- 有明確的驗收標準
+- 可以獨立測試（約 2-4 小時完成）
+- 標記並行任務 [P]
+
+# Task 1: 專案初始化 [P]
+- [ ] 使用 Vite 建立 Vue 3 專案骨架
+- [ ] 設定 ESLint、Prettier 規範
+- 驗收：npm run dev 能成功啟動
+
+# Task 2: 資料層建立 [P]
+- [ ] 設計 IndexedDB Schema (transactions, categories)
+- [ ] 實作 CRUD Repository
+- 驗收：能讀寫交易記錄" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="bash"><code><span class="line"><span style="color:#61AFEF">/speckit.tasks</span><span style="color:#98C379"> 將上述規格和計劃分解為具體開發任務</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic">## 每個任務應該：</span></span>
+<span class="line"><span style="color:#61AFEF">-</span><span style="color:#98C379"> 有明確的驗收標準</span></span>
+<span class="line"><span style="color:#61AFEF">-</span><span style="color:#98C379"> 可以獨立測試（約</span><span style="color:#98C379"> 2-4</span><span style="color:#98C379"> 小時完成）</span></span>
+<span class="line"><span style="color:#61AFEF">-</span><span style="color:#98C379"> 標記並行任務</span><span style="color:#ABB2BF"> [P]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># Task 1: 專案初始化 [P]</span></span>
+<span class="line"><span style="color:#61AFEF">-</span><span style="color:#ABB2BF"> [ </span><span style="color:#98C379">]</span><span style="color:#98C379"> 使用</span><span style="color:#98C379"> Vite</span><span style="color:#98C379"> 建立</span><span style="color:#98C379"> Vue</span><span style="color:#D19A66"> 3</span><span style="color:#98C379"> 專案骨架</span></span>
+<span class="line"><span style="color:#61AFEF">-</span><span style="color:#ABB2BF"> [ </span><span style="color:#98C379">]</span><span style="color:#98C379"> 設定</span><span style="color:#98C379"> ESLint、Prettier</span><span style="color:#98C379"> 規範</span></span>
+<span class="line"><span style="color:#61AFEF">-</span><span style="color:#98C379"> 驗收：npm</span><span style="color:#98C379"> run</span><span style="color:#98C379"> dev</span><span style="color:#98C379"> 能成功啟動</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># Task 2: 資料層建立 [P]</span></span>
+<span class="line"><span style="color:#61AFEF">-</span><span style="color:#ABB2BF"> [ </span><span style="color:#98C379">]</span><span style="color:#98C379"> 設計</span><span style="color:#98C379"> IndexedDB</span><span style="color:#98C379"> Schema</span><span style="color:#ABB2BF"> (transactions, </span><span style="color:#98C379">categories</span><span style="color:#ABB2BF">)</span></span>
+<span class="line"><span style="color:#61AFEF">-</span><span style="color:#ABB2BF"> [ </span><span style="color:#98C379">]</span><span style="color:#98C379"> 實作</span><span style="color:#98C379"> CRUD</span><span style="color:#98C379"> Repository</span></span>
+<span class="line"><span style="color:#61AFEF">-</span><span style="color:#98C379"> 驗收：能讀寫交易記錄</span></span></code></pre> </div> </div>   <div class="call warn"> <span class="ci">⚠️</span> <div> <strong>Tasks 常見錯誤：任務粒度失控</strong> <p>任務太大（「實作完整前端功能」→ 20 小時）和任務太小（「建立一個變數」→ 5 分鐘）都是錯誤的。黃金法則：<strong>每個任務可以獨立開始、獨立測試、2~4 小時內完成。</strong></p> </div> </div> <h3>⑤ /speckit.implement — 指向規格文件執行實作</h3> <p>最後的 Implement 指令是整個流程的收尾。其關鍵在於<strong>明確指向規格文件</strong>——不是讓 AI 憑空生成，而是依據已審查、已確認的規格執行。</p> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>完整 Spec-Kit 工作流程</span> <button class="cb-copy" data-code="# 完整流程指令序列
+
+# 1. 初始化專案
+specify init my-project --ai claude
+
+# 2. 依序執行各階段指令（在 AI 工具中）
+/speckit.constitution  →  指定原則與約束
+/speckit.specify       →  定義使用者需求
+/speckit.plan          →  規劃技術架構
+/speckit.tasks         →  分解為具體任務
+
+# 3. 執行實作（指向規格文件）
+/speckit.implement specs/001-expense-tracker/plan.md" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="bash"><code><span class="line"><span style="color:#7F848E;font-style:italic"># 完整流程指令序列</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># 1. 初始化專案</span></span>
+<span class="line"><span style="color:#61AFEF">specify</span><span style="color:#98C379"> init</span><span style="color:#98C379"> my-project</span><span style="color:#D19A66"> --ai</span><span style="color:#98C379"> claude</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># 2. 依序執行各階段指令（在 AI 工具中）</span></span>
+<span class="line"><span style="color:#61AFEF">/speckit.constitution</span><span style="color:#98C379">  →</span><span style="color:#98C379">  指定原則與約束</span></span>
+<span class="line"><span style="color:#61AFEF">/speckit.specify</span><span style="color:#98C379">       →</span><span style="color:#98C379">  定義使用者需求</span></span>
+<span class="line"><span style="color:#61AFEF">/speckit.plan</span><span style="color:#98C379">          →</span><span style="color:#98C379">  規劃技術架構</span></span>
+<span class="line"><span style="color:#61AFEF">/speckit.tasks</span><span style="color:#98C379">         →</span><span style="color:#98C379">  分解為具體任務</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># 3. 執行實作（指向規格文件）</span></span>
+<span class="line"><span style="color:#61AFEF">/speckit.implement</span><span style="color:#98C379"> specs/001-expense-tracker/plan.md</span></span></code></pre> </div> </div>   <h2>三、Spec-Kit 的文件拓撲結構</h2> <p>Spec-Kit 執行後，會在你的專案中建立以下結構：</p> <ul> <li><code>.github/prompts/</code>：存放各階段指令的 Prompt 模板。</li> <li><code>.specify/memory/</code>：存放 Constitution 等記憶庫文件。</li> <li><code>specs/001-feature-name/</code>：每個功能的規格資料夾，包含 <code>spec.md</code>、<code>plan.md</code>、<code>tasks.md</code>、<code>data-model.md</code>、<code>api.md</code> 等多個文件。</li> </ul> <div class="call info"> <span class="ci">ℹ️</span> <div> <strong>Spec-Kit 支援的 AI 工具</strong> <p>Spec-Kit 並不綁定特定工具，只要支援對話或指令功能的 AI 工具都可以採用這套方法，包含：Cursor、Claude Code、GitHub Copilot、ChatGPT 等。重點在於<strong>結構化思維</strong>，而非特定工具。</p> </div> </div> <h2>四、批判性觀察：Spec-Kit 的侷限與適用情境</h2> <p>Spec-Kit 並非萬靈丹。根據實際使用者的觀察，它存在一些值得注意的挑戰：</p> <ul> <li><strong>適用規模問題</strong>：Spec-Kit 的工作流程相對完整，對於一個小 Bug 修復來說，可能像是「用大砲打蚊子」。它最適合的是中等規模的新功能開發（3~5 天的工作量）。</li> <li><strong>Markdown 審查疲勞</strong>：一個功能可能產生 8 個以上的規格文件，審查這些文件本身就是一項沉重的工作。</li> <li><strong>AI 不一定完全遵守</strong>：即使有了完整的規格和 Constitution，AI 仍可能在某些邊緣情況下忽略指示。</li> </ul> <p>理解這些侷限，有助於你判斷何時應該啟動完整的 Spec-Kit 流程，何時只需要輕量化的 Spec-first 思維即可解決問題。下一章，我們將介紹兩個截然不同理念的工具：Kiro 與 Tessl。</p>  </div> <nav class="cnav" data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch07-legacy-systems" class="prev" data-astro-cid-mw7aashj> <span class="nd" data-astro-cid-mw7aashj>← 上一章</span> <span class="nt" data-astro-cid-mw7aashj>處理遺留系統 (Legacy) 的 SDD 現代化策略</span> </a> <a href="/spec-driven-development/ch09-kiro-tessl" class="next" data-astro-cid-mw7aashj> <span class="nd" data-astro-cid-mw7aashj>下一章 →</span> <span class="nt" data-astro-cid-mw7aashj>Kiro 與 Tessl 框架：輕量化任務與代碼完全生成</span> </a> </nav> </main> </div> <script>
+    // Theme
+    const html = document.documentElement;
+    const tt = document.getElementById('tt');
+    const isun = document.getElementById('isun');
+    const imoon = document.getElementById('imoon');
+    function syncIcons() {
+      const dk = html.classList.contains('dark');
+      isun.style.display = dk ? 'block' : 'none';
+      imoon.style.display = dk ? 'none' : 'block';
+    }
+    syncIcons();
+    tt?.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.setItem('cc-theme', html.classList.contains('dark') ? 'dark' : 'light');
+      syncIcons();
+    });
+
+    // Progress
+    const pb = document.getElementById('pb');
+    window.addEventListener('scroll', () => {
+      const t = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = t > 0 ? `${(window.scrollY / t) * 100}%` : '0%';
+    }, { passive: true });
+
+    // Sidebar part toggles
+    document.querySelectorAll('.pt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.pid;
+        const list = document.querySelector(`[data-pl="${id}"]`);
+        btn.classList.toggle('open');
+        list?.classList.toggle('closed');
+      });
+    });
+
+    // Mobile menu
+    const sb = document.getElementById('sb');
+    const ov = document.getElementById('ov');
+    const mb = document.getElementById('mbtn');
+    const open = () => { sb.classList.add('open'); ov.classList.add('open'); document.body.style.overflow='hidden'; };
+    const close = () => { sb.classList.remove('open'); ov.classList.remove('open'); document.body.style.overflow=''; };
+    mb?.addEventListener('click', open);
+    ov?.addEventListener('click', close);
+  </script> </body> 

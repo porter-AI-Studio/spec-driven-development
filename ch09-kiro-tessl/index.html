@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="zh-TW" data-astro-cid-mw7aashj> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kiro 與 Tessl 框架：輕量化任務與代碼完全生成 | </title><link rel="stylesheet" href="/spec-driven-development/_astro/DocsLayout.BldRaKia.css">
+<style>.cb-wrap[data-astro-cid-jgrc2lfe]{margin-bottom:1.25rem}.cb-bar[data-astro-cid-jgrc2lfe]{display:flex;align-items:center;justify-content:space-between;background:#1a1a2e;border-radius:6px 6px 0 0;border:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.05);padding:.18rem .5rem .18rem .75rem;min-height:1.8rem}.cb-label[data-astro-cid-jgrc2lfe]{color:#a6adc8;font-family:Fira Code,Cascadia Code,Consolas,monospace;font-size:.73rem;letter-spacing:.04em}.cb-inner[data-astro-cid-jgrc2lfe] pre{border-radius:0 0 8px 8px!important;margin-bottom:0!important}.cb-copy[data-astro-cid-jgrc2lfe]{background:#ffffff14;color:#888;border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:.15rem .55rem;font-size:.7rem;cursor:pointer;transition:all .15s;flex-shrink:0}.cb-copy[data-astro-cid-jgrc2lfe]:hover{background:#ffffff2e;color:#fff}.cb-copy[data-astro-cid-jgrc2lfe].copied{color:#4ec9b0;border-color:#4ec9b0}
+</style></head>SDD 完全指南 <meta name="description" content="對比探討 Kiro（亞馬遜 AWS 出品的輕量化 SDD 工具）與 Tessl（激進的 Spec-as-Source 框架）兩種截然不同的 SDD 實踐路線及其適用場景。"> <link rel="icon" href="/spec-driven-development/favicon.svg" type="image/svg+xml"> <script>
+    (function () {
+      const s = localStorage.getItem('cc-theme');
+      const d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (s === 'dark' || (!s && d)) document.documentElement.classList.add('dark');
+    })();
+  </script>  </html> <body data-astro-cid-mw7aashj> <div id="pb" data-astro-cid-mw7aashj></div> <header data-astro-cid-mw7aashj> <div class="hi" data-astro-cid-mw7aashj> <div class="hl" data-astro-cid-mw7aashj> <button id="mbtn" class="ibtn" aria-label="選單" data-astro-cid-mw7aashj> <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" data-astro-cid-mw7aashj></path> </svg> </button> <a href="/spec-driven-development/" class="site-name" data-astro-cid-mw7aashj> <span class="logo" data-astro-cid-mw7aashj>SDD</span>&nbsp;&nbsp;SDD 完全指南
+</a> </div> <div class="hr" data-astro-cid-mw7aashj> <button id="tt" class="ibtn" aria-label="切換主題" data-astro-cid-mw7aashj> <svg id="isun" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z" data-astro-cid-mw7aashj></path> </svg> <svg id="imoon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646z" data-astro-cid-mw7aashj></path> </svg> </button> </div> </div> </header> <div id="layout" data-astro-cid-mw7aashj> <nav id="sb" data-astro-cid-mw7aashj> <div class="np" data-astro-cid-mw7aashj> <button class="pt open" data-pid="1" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 1：規格驅動開發 (SDD) 的崛起與思維變革</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl" data-pl="1" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch01-vibe-vs-sdd" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>1.</span> <span data-astro-cid-mw7aashj>從 Vibe Coding 到 SDD：秩序與混亂的對決</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch02-intro" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>2.</span> <span data-astro-cid-mw7aashj>什麼是規格驅動開發 (SDD)？</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch03-levels" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>3.</span> <span data-astro-cid-mw7aashj>SDD 的三種實踐層次：Spec-first、Spec-anchored 到 Spec-as-source</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch04-difference" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>4.</span> <span data-astro-cid-mw7aashj>SDD 與傳統開發方法論 (Agile, TDD, Waterfall) 的本質差異</span>  </a> </li> </ul> </div><div class="np" data-astro-cid-mw7aashj> <button class="pt open" data-pid="2" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 2：SDD 實戰方法與規格寫作指南</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl" data-pl="2" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch05-workflow" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>5.</span> <span data-astro-cid-mw7aashj>SDD 標準開發流程：從 PRD、UI/UX 到架構拆解</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch06-writing-specs" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>6.</span> <span data-astro-cid-mw7aashj>如何撰寫高品質的規格文件與 Design Tokens</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch07-legacy-systems" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>7.</span> <span data-astro-cid-mw7aashj>處理遺留系統 (Legacy) 的 SDD 現代化策略</span>  </a> </li> </ul> </div><div class="np" data-astro-cid-mw7aashj> <button class="pt open" data-pid="3" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 3：主流 SDD 工具鏈：Spec-Kit、Kiro 與 Tessl</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl" data-pl="3" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch08-spec-kit" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>8.</span> <span data-astro-cid-mw7aashj>GitHub Spec-Kit 實戰：五大指令建構結構化開發</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch09-kiro-tessl" class="active" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>9.</span> <span data-astro-cid-mw7aashj>Kiro 與 Tessl 框架：輕量化任務與代碼完全生成</span>  </a> </li> </ul> </div><div class="np" data-astro-cid-mw7aashj> <button class="pt" data-pid="4" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 4：AI Agent (Claude Code) 深度整合</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl closed" data-pl="4" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch10-claude-spec-workflow" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>10.</span> <span data-astro-cid-mw7aashj>透過 Claude Code 實現 Spec Workflow 最佳實踐</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch11-claude-code-pm" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>11.</span> <span data-astro-cid-mw7aashj>打造專屬的 AI PM 與 AI Architect 協作模式</span>  </a> </li> </ul> </div><div class="np" data-astro-cid-mw7aashj> <button class="pt" data-pid="5" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Part 5：附錄</span> <svg class="arr" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" data-astro-cid-mw7aashj> <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" data-astro-cid-mw7aashj></path> </svg> </button> <ul class="nl closed" data-pl="5" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/spec-driven-development/about" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>12.</span> <span data-astro-cid-mw7aashj>關於作者</span>  </a> </li><li data-astro-cid-mw7aashj> <a href="/spec-driven-development/glossary" data-astro-cid-mw7aashj> <span class="cn" data-astro-cid-mw7aashj>13.</span> <span data-astro-cid-mw7aashj>名詞解釋</span>  </a> </li> </ul> </div> </nav> <div id="ov" data-astro-cid-mw7aashj></div> <main data-astro-cid-mw7aashj> <div class="cb" data-astro-cid-mw7aashj>  <span class="clabel">第 9 章 · Part 3：主流 SDD 工具鏈：Spec-Kit、Kiro 與 Tessl</span> <h1>Kiro 與 Tessl 框架：輕量化任務與代碼完全生成</h1> <p class="cdesc">同樣高舉 SDD 旗幟，Kiro 與 Tessl 卻走向了截然不同的道路：一個追求流程的優雅輕盈，另一個則試圖讓「規格」完全取代「代碼」成為人類唯一操作的對象。</p> <p>在 SDD 工具鏈的版圖中，GitHub 的 Spec-Kit 是最完整、文件最詳盡的參考實作。但它並非唯一的選擇。本章將深入介紹兩個在設計哲學上截然不同的工具：<strong>Kiro</strong>（由亞馬遜 AWS 開發的輕量化 IDE 外掛）與 <strong>Tessl</strong>（激進探索 Spec-as-Source 的框架）。</p> <p>理解這兩個工具，不僅能讓你在實際選型時做出更好的決策，更能幫助你深入理解 SDD 這個概念本身存在的<strong>多元詮釋</strong>。</p> <h2>一、Kiro：最直覺的三步驟流程</h2> <p>Kiro 是目前 SDD 工具鏈中<strong>最輕量、最直覺</strong>的選擇。它以 VS Code 外掛形式分發，將整個開發工作流程簡化為三個環環相扣的 Markdown 文件：</p> <div class="call info"> <span class="ci">ℹ️</span> <div> <strong>Kiro 三步驟工作流程</strong> <p><strong>Requirements（需求）→ Design（設計）→ Tasks（任務）</strong></p> <p>每個步驟對應一個 Markdown 文件，Kiro 透過 VS Code 介面引導你完成這三個步驟，每個步驟完成後都需要人類審查確認。</p> </div> </div> <h3>Requirements（需求）：User Story 格式</h3> <p>Kiro 的需求文件採用標準的<strong>使用者故事（User Story）</strong>格式，配合 GIVEN-WHEN-THEN 的驗收標準（Acceptance Criteria）。這對熟悉敏捷開發的工程師來說是非常親切的語言。</p> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>Kiro Requirements 文件範例</span> <button class="cb-copy" data-code="# Feature: Category Label Enhancement
+
+## Requirements
+
+### User Story 1
+As a user, I want to see meaningful category labels
+so that I can quickly identify content types.
+
+#### Acceptance Criteria
+- GIVEN a list of items
+  WHEN the user views the dashboard
+  THEN each item should display its category label clearly
+
+- GIVEN a new category is added
+  WHEN the system processes it
+  THEN the label should appear within 2 seconds
+
+### User Story 2
+As a developer, I want the transformation function to handle edge cases
+so that the system remains robust with new category formats.
+
+#### Acceptance Criteria
+- GIVEN an unknown category format
+  WHEN the transformation runs
+  THEN it should return a fallback label without throwing" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="markdown"><code><span class="line"><span style="color:#E06C75"># Feature: Category Label Enhancement</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">## Requirements</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">### User Story 1</span></span>
+<span class="line"><span style="color:#ABB2BF">As a user, I want to see meaningful category labels</span></span>
+<span class="line"><span style="color:#ABB2BF">so that I can quickly identify content types.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">#### Acceptance Criteria</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> GIVEN a list of items</span></span>
+<span class="line"><span style="color:#ABB2BF">  WHEN the user views the dashboard</span></span>
+<span class="line"><span style="color:#ABB2BF">  THEN each item should display its category label clearly</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> GIVEN a new category is added</span></span>
+<span class="line"><span style="color:#ABB2BF">  WHEN the system processes it</span></span>
+<span class="line"><span style="color:#ABB2BF">  THEN the label should appear within 2 seconds</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">### User Story 2</span></span>
+<span class="line"><span style="color:#ABB2BF">As a developer, I want the transformation function to handle edge cases</span></span>
+<span class="line"><span style="color:#ABB2BF">so that the system remains robust with new category formats.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">#### Acceptance Criteria</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> GIVEN an unknown category format</span></span>
+<span class="line"><span style="color:#ABB2BF">  WHEN the transformation runs</span></span>
+<span class="line"><span style="color:#ABB2BF">  THEN it should return a fallback label without throwing</span></span></code></pre> </div> </div>  <script type="module">document.querySelectorAll(".cb-copy").forEach(e=>{e.addEventListener("click",()=>{const t=e.dataset.code;t&&navigator.clipboard.writeText(t).then(()=>{e.textContent="已複製!",e.classList.add("copied"),setTimeout(()=>{e.textContent="複製",e.classList.remove("copied")},2e3)})})});</script> <h3>Design（設計）：架構與資料流</h3> <p>Design 文件由 Kiro 根據 Requirements 自動生成初稿，通常包含：元件架構圖、資料流說明、資料模型定義、錯誤處理策略、測試策略等章節。</p> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>Kiro Design 文件範例</span> <button class="cb-copy" data-code="# Feature Design: Category Label Enhancement
+
+## Component Architecture
+CategoryLabelService
+├── LabelTransformer (核心轉換邏輯)
+├── CategoryRepository (資料存取層)
+└── FallbackHandler (邊界情況處理)
+
+## Data Flow
+1. UI 請求類別標籤
+2. CategoryLabelService 查詢 CategoryRepository
+3. LabelTransformer 轉換原始資料為顯示格式
+4. 如遇未知格式，FallbackHandler 回傳預設值
+
+## Error Handling
+- 未知格式：返回 &quot;Unknown Category&quot; 而非拋出例外
+- 超時：快取上次成功結果，最多保留 5 分鐘" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="markdown"><code><span class="line"><span style="color:#E06C75"># Feature Design: Category Label Enhancement</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">## Component Architecture</span></span>
+<span class="line"><span style="color:#ABB2BF">CategoryLabelService</span></span>
+<span class="line"><span style="color:#ABB2BF">├── LabelTransformer (核心轉換邏輯)</span></span>
+<span class="line"><span style="color:#ABB2BF">├── CategoryRepository (資料存取層)</span></span>
+<span class="line"><span style="color:#ABB2BF">└── FallbackHandler (邊界情況處理)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">## Data Flow</span></span>
+<span class="line"><span style="color:#E5C07B">1.</span><span style="color:#ABB2BF"> UI 請求類別標籤</span></span>
+<span class="line"><span style="color:#E5C07B">2.</span><span style="color:#ABB2BF"> CategoryLabelService 查詢 CategoryRepository</span></span>
+<span class="line"><span style="color:#E5C07B">3.</span><span style="color:#ABB2BF"> LabelTransformer 轉換原始資料為顯示格式</span></span>
+<span class="line"><span style="color:#E5C07B">4.</span><span style="color:#ABB2BF"> 如遇未知格式，FallbackHandler 回傳預設值</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E06C75">## Error Handling</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> 未知格式：返回 "Unknown Category" 而非拋出例外</span></span>
+<span class="line"><span style="color:#E5C07B">-</span><span style="color:#ABB2BF"> 超時：快取上次成功結果，最多保留 5 分鐘</span></span></code></pre> </div> </div>   <h3>Tasks（任務）：可追溯的執行清單</h3> <p>Kiro 的 Tasks 文件中，每個任務都會<strong>回溯標記對應的需求編號</strong>（如 1.1, 1.2），讓你在開發過程中清楚知道「我現在做的這件事，是為了滿足哪個需求」。Kiro 還為 Task 文件提供了特殊的 UI 元素，允許你逐個執行任務並檢視每個任務產生的代碼變更。</p> <h3>Kiro 的記憶庫：Steering 文件</h3> <p>Kiro 將專案層級的上下文稱為 <strong>Steering（指南）</strong>。預設會在 <code>.kiro/steering/</code> 資料夾中生成三個文件：</p> <ul> <li><code>product.md</code>：產品目標與使用者定位</li> <li><code>tech.md</code>：技術棧與架構決策</li> <li><code>structure.md</code>：專案結構說明</li> </ul> <div class="call warn"> <span class="ci">⚠️</span> <div> <strong>Kiro 適用規模的重要警示</strong> <p>Kiro 的流程對於<strong>小型 Bug 修復</strong>而言嚴重過度設計。曾有開發者讓 Kiro 修復一個小 Bug，結果它生成了 4 個使用者故事、共 16 條驗收標準（包括「作為開發者，我希望系統在引入新格式時保持健壯……」這樣令人哭笑不得的條目）。Kiro 最適合的是<strong>中等規模的功能開發</strong>（2~5 天工作量）。</p> </div> </div> <h2>二、Tessl：最激進的 Spec-as-Source 實踐</h2> <p>如果說 Kiro 是 SDD 的「入門款」，那麼 Tessl 就是最激進的「旗艦款」——它的目標是讓<strong>規格文件完全取代代碼文件</strong>成為人類唯一需要維護的對象。代碼僅是規格的自動化產出物，甚至在文件頂部加上 <code>// GENERATED FROM SPEC - DO NOT EDIT</code> 的警告。</p> <p>Tessl 目前仍以 CLI 工具形式分發，同時也支援作為 MCP Server 運行，可直接整合到 Cursor 等 AI 工具中。</p> <h3>Tessl Spec 文件的結構</h3> <p>Tessl 的規格文件採用一種帶有特殊標籤的 Markdown 格式，每個標籤指示 Tessl 應該生成什麼、測試什麼：</p> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>Tessl .spec.md 規格文件結構</span> <button class="cb-copy" data-code="---
+spec: dynamic-data-renderer
+version: &quot;1.0&quot;
+---
+
+## @description
+A React component that renders dynamic data tables
+with sorting and filtering capabilities.
+
+## @api
+### Props
+- data: DataRow[] - Array of data rows to render
+- columns: ColumnDef[] - Column definitions with labels
+- onSort?: (field: string, direction: 'asc' | 'desc') => void
+
+### Events
+- onRowClick: (row: DataRow) => void - Emitted when a row is clicked
+
+## @behavior
+- Renders data in a table with configurable columns
+- Supports ascending/descending sort per column
+- Empty state shows a &quot;No data available&quot; message
+
+## @test
+- Should render correct number of rows from data prop
+- Should sort rows by clicking column header
+- Should show empty state when data array is empty
+
+## @generate
+src/components/DynamicDataRenderer.tsx" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="yaml"><code><span class="line"><span style="color:#ABB2BF">---</span></span>
+<span class="line"><span style="color:#E06C75">spec</span><span style="color:#ABB2BF">: </span><span style="color:#98C379">dynamic-data-renderer</span></span>
+<span class="line"><span style="color:#E06C75">version</span><span style="color:#ABB2BF">: </span><span style="color:#98C379">"1.0"</span></span>
+<span class="line"><span style="color:#ABB2BF">---</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic">## @description</span></span>
+<span class="line"><span style="color:#98C379">A React component that renders dynamic data tables</span></span>
+<span class="line"><span style="color:#98C379">with sorting and filtering capabilities.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic">## @api</span></span>
+<span class="line"><span style="color:#7F848E;font-style:italic">### Props</span></span>
+<span class="line"><span style="color:#ABB2BF">- </span><span style="color:#E06C75">data</span><span style="color:#ABB2BF">: </span><span style="color:#98C379">DataRow[] - Array of data rows to render</span></span>
+<span class="line"><span style="color:#ABB2BF">- </span><span style="color:#E06C75">columns</span><span style="color:#ABB2BF">: </span><span style="color:#98C379">ColumnDef[] - Column definitions with labels</span></span>
+<span class="line"><span style="color:#ABB2BF">- </span><span style="color:#E06C75">onSort?</span><span style="color:#ABB2BF">: </span><span style="color:#E06C75">(field</span><span style="color:#ABB2BF">: </span><span style="color:#E06C75">string, direction</span><span style="color:#ABB2BF">: </span><span style="color:#98C379">'asc'</span><span style="color:#C678DD"> |</span><span style="color:#FFFFFF"> 'desc') => void</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic">### Events</span></span>
+<span class="line"><span style="color:#ABB2BF">- </span><span style="color:#E06C75">onRowClick</span><span style="color:#ABB2BF">: </span><span style="color:#E06C75">(row</span><span style="color:#ABB2BF">: </span><span style="color:#98C379">DataRow) => void - Emitted when a row is clicked</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic">## @behavior</span></span>
+<span class="line"><span style="color:#ABB2BF">- </span><span style="color:#98C379">Renders data in a table with configurable columns</span></span>
+<span class="line"><span style="color:#ABB2BF">- </span><span style="color:#98C379">Supports ascending/descending sort per column</span></span>
+<span class="line"><span style="color:#ABB2BF">- </span><span style="color:#98C379">Empty state shows a "No data available" message</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic">## @test</span></span>
+<span class="line"><span style="color:#ABB2BF">- </span><span style="color:#98C379">Should render correct number of rows from data prop</span></span>
+<span class="line"><span style="color:#ABB2BF">- </span><span style="color:#98C379">Should sort rows by clicking column header</span></span>
+<span class="line"><span style="color:#ABB2BF">- </span><span style="color:#98C379">Should show empty state when data array is empty</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic">## @generate</span></span>
+<span class="line"><span style="color:#98C379">src/components/DynamicDataRenderer.tsx</span></span></code></pre> </div> </div>   <h3>逆向工程現有代碼</h3> <p>Tessl 最有趣的功能之一，是能夠從<strong>現有代碼逆向生成規格文件</strong>。這對於希望將舊系統逐步遷移到 SDD 模式的團隊特別有價值。</p> <div class="cb-wrap" data-astro-cid-jgrc2lfe> <div class="cb-bar" data-astro-cid-jgrc2lfe> <span class="cb-label" data-astro-cid-jgrc2lfe>Tessl 工作流程指令</span> <button class="cb-copy" data-code="# Tessl 工作流程指令
+
+# 從現有程式碼逆向生成規格 (Reverse Engineer)
+tessl document --code src/components/DataRenderer.js
+
+# 從規格生成程式碼 (Forward Generate)
+tessl build specs/dynamic-data-renderer.spec.md
+
+# 輸出檔案頂部自動加入
+# // GENERATED FROM SPEC - DO NOT EDIT
+# // Source: specs/dynamic-data-renderer.spec.md" data-astro-cid-jgrc2lfe>複製</button> </div> <div class="cb-inner" data-astro-cid-jgrc2lfe> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-astro-cid-jgrc2lfe data-language="bash"><code><span class="line"><span style="color:#7F848E;font-style:italic"># Tessl 工作流程指令</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># 從現有程式碼逆向生成規格 (Reverse Engineer)</span></span>
+<span class="line"><span style="color:#61AFEF">tessl</span><span style="color:#98C379"> document</span><span style="color:#D19A66"> --code</span><span style="color:#98C379"> src/components/DataRenderer.js</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># 從規格生成程式碼 (Forward Generate)</span></span>
+<span class="line"><span style="color:#61AFEF">tessl</span><span style="color:#98C379"> build</span><span style="color:#98C379"> specs/dynamic-data-renderer.spec.md</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># 輸出檔案頂部自動加入</span></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># // GENERATED FROM SPEC - DO NOT EDIT</span></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># // Source: specs/dynamic-data-renderer.spec.md</span></span></code></pre> </div> </div>   <h3>Tessl 的記憶庫架構</h3> <p>Tessl 的專案層級上下文（Memory Bank）存放在 <code>.tessl/framework/</code> 資料夾，此外還包含 <code>KNOWLEDGE.md</code> 和 <code>AGENTS.md</code>，提供更細緻的行為指引。</p> <h2>三、三大工具深度對比</h2> <table> <thead> <tr> <th>維度</th> <th>Spec-Kit (GitHub)</th> <th>Kiro (AWS)</th> <th>Tessl</th> </tr> </thead> <tbody> <tr> <td><strong>SDD 層次</strong></td> <td>Spec-first / Spec-anchored</td> <td>Spec-first</td> <td>Spec-as-Source（激進）</td> </tr> <tr> <td><strong>文件數量</strong></td> <td>多（8+ 個規格文件）</td> <td>少（3 個核心文件）</td> <td>1 規格對應 1 代碼文件</td> </tr> <tr> <td><strong>學習曲線</strong></td> <td>中等</td> <td>低</td> <td>高</td> </tr> <tr> <td><strong>最適規模</strong></td> <td>中型功能（3~5天）</td> <td>中小型功能（1~3天）</td> <td>模組層級、長期維護</td> </tr> <tr> <td><strong>分發方式</strong></td> <td>CLI + Workspace 設定</td> <td>VS Code 外掛</td> <td>CLI + MCP Server</td> </tr> <tr> <td><strong>記憶庫</strong></td> <td>Constitution（憲章）</td> <td>Steering（product/tech/structure）</td> <td>KNOWLEDGE.md + AGENTS.md</td> </tr> </tbody> </table> <h2>四、Spec-as-Source 的歷史警示：MDD 的教訓</h2> <p>Tessl 的「規格即源碼」願景令人著迷，但同時也引發了一個值得深思的歷史問題：這與上個世代的<strong>模型驅動開發（Model-Driven Development, MDD）</strong>驚人地相似。</p> <p>在 MDD 時代，工程師用自訂的 UML 或 DSL 語言撰寫「模型」，再由代碼生成器產出源碼。這個概念美好，但最終未能成為主流——因為模型與代碼之間的抽象層總是存在「阻抗不匹配 (Impedance Mismatch)」問題。</p> <div class="call tip"> <span class="ci">💡</span> <div> <strong>LLM 帶來的關鍵突破</strong> <p>Tessl 的大膽假設是：LLM 的自然語言理解能力，能夠彌補 MDD 時代「自訂語法過於嚴格」的問題。你不再需要學習一個複雜的 UML 語法，只需要用結構化的自然語言描述意圖。但其代價是 LLM 的<strong>非確定性</strong>——每次從相同規格生成的代碼，可能存在細微差異。如何在「靈活性」與「可重現性」之間取得平衡，是 Spec-as-Source 需要持續解決的核心挑戰。</p> </div> </div> <p>理解了這三個主流工具的設計哲學，你已經掌握了 SDD 工具鏈的完整地圖。下一章，我們將把焦點拉回到最實用的場景：如何在 Claude Code 這個 AI Agent 環境中，系統性地實踐 SDD 工作流程？</p>  </div> <nav class="cnav" data-astro-cid-mw7aashj> <a href="/spec-driven-development/ch08-spec-kit" class="prev" data-astro-cid-mw7aashj> <span class="nd" data-astro-cid-mw7aashj>← 上一章</span> <span class="nt" data-astro-cid-mw7aashj>GitHub Spec-Kit 實戰：五大指令建構結構化開發</span> </a> <a href="/spec-driven-development/ch10-claude-spec-workflow" class="next" data-astro-cid-mw7aashj> <span class="nd" data-astro-cid-mw7aashj>下一章 →</span> <span class="nt" data-astro-cid-mw7aashj>透過 Claude Code 實現 Spec Workflow 最佳實踐</span> </a> </nav> </main> </div> <script>
+    // Theme
+    const html = document.documentElement;
+    const tt = document.getElementById('tt');
+    const isun = document.getElementById('isun');
+    const imoon = document.getElementById('imoon');
+    function syncIcons() {
+      const dk = html.classList.contains('dark');
+      isun.style.display = dk ? 'block' : 'none';
+      imoon.style.display = dk ? 'none' : 'block';
+    }
+    syncIcons();
+    tt?.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.setItem('cc-theme', html.classList.contains('dark') ? 'dark' : 'light');
+      syncIcons();
+    });
+
+    // Progress
+    const pb = document.getElementById('pb');
+    window.addEventListener('scroll', () => {
+      const t = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = t > 0 ? `${(window.scrollY / t) * 100}%` : '0%';
+    }, { passive: true });
+
+    // Sidebar part toggles
+    document.querySelectorAll('.pt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.pid;
+        const list = document.querySelector(`[data-pl="${id}"]`);
+        btn.classList.toggle('open');
+        list?.classList.toggle('closed');
+      });
+    });
+
+    // Mobile menu
+    const sb = document.getElementById('sb');
+    const ov = document.getElementById('ov');
+    const mb = document.getElementById('mbtn');
+    const open = () => { sb.classList.add('open'); ov.classList.add('open'); document.body.style.overflow='hidden'; };
+    const close = () => { sb.classList.remove('open'); ov.classList.remove('open'); document.body.style.overflow=''; };
+    mb?.addEventListener('click', open);
+    ov?.addEventListener('click', close);
+  </script> </body> 
